@@ -44,7 +44,7 @@ export default function Projects() {
               ))}
             </div>
             <span className="projects__link">
-              View Project <FiExternalLink />
+              {p.linkLabel ?? 'View Project'} <FiExternalLink />
             </span>
           </motion.a>
         ))}

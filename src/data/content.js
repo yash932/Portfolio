@@ -72,6 +72,24 @@ export const skillGroups = [
 
 export const projects = [
   {
+    title: 'Elevator Simulation',
+    description:
+      'A physics-based elevator simulation built in Unity and shipped to the web as a playable WebGL build.',
+    tags: ['Unity', 'C#', 'WebGL'],
+    link: 'https://sand-box-games.itch.io/elevator',
+    linkLabel: 'Play on itch.io',
+    kind: 'game',
+  },
+  {
+    title: 'Drone Simulator',
+    description:
+      'A drone flight simulator built in Unity, released across HTML5, Windows, and Android — pilot a drone through a simulated environment.',
+    tags: ['Unity', 'C#', 'Multi-platform'],
+    link: 'https://sand-box-games.itch.io/drone-simulator',
+    linkLabel: 'Play on itch.io',
+    kind: 'game',
+  },
+  {
     title: 'Doctor Management System',
     description:
       'A full-stack healthcare platform with real-time doctor-patient chat, appointment scheduling, and automated EHR generation.',
