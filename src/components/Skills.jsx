@@ -18,6 +18,10 @@ export default function Skills() {
       >
         <span className="section__eyebrow">Skills</span>
         <h2>What I work with</h2>
+        <p className="section__subtitle">
+          Split by how deep I go — what I build with daily, and what I've shipped with on
+          specific projects.
+        </p>
       </motion.div>
 
       <div className="skills__grid">
@@ -32,8 +36,19 @@ export default function Skills() {
             transition={{ delay: i * 0.1 }}
           >
             <h3>{group.category}</h3>
+
+            <p className="skills__label">Core</p>
             <div className="skills__tags">
-              {group.skills.map((s) => (
+              {group.core.map((s) => (
+                <span key={s} className="skills__tag skills__tag--core">
+                  {s}
+                </span>
+              ))}
+            </div>
+
+            <p className="skills__label">Working knowledge</p>
+            <div className="skills__tags">
+              {group.working.map((s) => (
                 <span key={s} className="skills__tag">
                   {s}
                 </span>

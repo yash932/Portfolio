@@ -1,6 +1,7 @@
 import { useRef, useMemo, useState, useLayoutEffect, Suspense } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Float, Points, PointMaterial } from '@react-three/drei'
+import { useReducedMotion } from 'framer-motion'
 import * as THREE from 'three'
 
 // Depth the decorative shapes sit at, and how much clear space to leave
@@ -12,7 +13,7 @@ const MIN_SCALE = 0.4
 const EDGE_INSET = 0.35
 const NAV_CLEAR_PX = 120
 
-function ParticleField({ count = 1800 }) {
+function ParticleField({ count = 1800, still = false }) {
   const pointsRef = useRef()
 
   const positions = useMemo(() => {
@@ -30,7 +31,7 @@ function ParticleField({ count = 1800 }) {
 
   useFrame((state, delta) => {
     const p = pointsRef.current
-    if (!p) return
+    if (!p || still) return
     p.rotation.y += delta * 0.035
     p.rotation.x = THREE.MathUtils.lerp(p.rotation.x, state.pointer.y * 0.15, 0.02)
     p.rotation.z = THREE.MathUtils.lerp(p.rotation.z, state.pointer.x * 0.1, 0.02)
@@ -51,17 +52,21 @@ function ParticleField({ count = 1800 }) {
   )
 }
 
-function FloatingShape({ position, scale, geometry, color, speed = 1 }) {
+function FloatingShape({ position, scale, geometry, color, speed = 1, still = false }) {
   const meshRef = useRef()
   useFrame((state, delta) => {
     const m = meshRef.current
-    if (!m) return
+    if (!m || still) return
     m.rotation.x += delta * 0.15 * speed
     m.rotation.y += delta * 0.22 * speed
   })
   return (
-    <Float speed={speed} rotationIntensity={0.5} floatIntensity={1.2}>
-      <mesh ref={meshRef} position={position} scale={scale}>
+    <Float
+      speed={still ? 0 : speed}
+      rotationIntensity={still ? 0 : 0.5}
+      floatIntensity={still ? 0 : 1.2}
+    >
+      <mesh ref={meshRef} position={position} scale={scale} rotation={still ? [0.4, 0.6, 0] : undefined}>
         {geometry}
         <meshStandardMaterial color={color} wireframe emissive={color} emissiveIntensity={0.5} />
       </mesh>
@@ -106,7 +111,7 @@ const MAX_PER_BAND = 2
 
 // Measures the hero text block and lays the shapes out in whatever space is
 // left around it, so nothing ever sits on top of the copy.
-function Decorations({ safeRef }) {
+function Decorations({ safeRef, still }) {
   const { size, camera, viewport } = useThree()
   const [rect, setRect] = useState(null)
   const [tick, setTick] = useState(0)
@@ -202,6 +207,7 @@ function Decorations({ safeRef }) {
             geometry={p.geometry}
             color={p.color}
             speed={p.speed}
+            still={still}
           />
         ))}
     </>
@@ -218,19 +224,24 @@ function CameraRig() {
 }
 
 export default function HeroScene({ safeRef }) {
+  // Readers who ask for reduced motion still get the scene, just held still —
+  // and `frameloop="demand"` stops it re-rendering every frame.
+  const still = useReducedMotion()
+
   return (
     <Canvas
       camera={{ position: [0, 0, 9], fov: 55 }}
       dpr={[1, 1.5]}
+      frameloop={still ? 'demand' : 'always'}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
     >
       <Suspense fallback={null}>
         <ambientLight intensity={0.5} />
         <pointLight position={[10, 10, 10]} intensity={1.4} color="#a78bfa" />
         <pointLight position={[-10, -6, -8]} intensity={1} color="#7dd3fc" />
-        <ParticleField count={1800} />
-        <Decorations safeRef={safeRef} />
-        <CameraRig />
+        <ParticleField count={still ? 900 : 1800} still={still} />
+        <Decorations safeRef={safeRef} still={still} />
+        {!still && <CameraRig />}
       </Suspense>
     </Canvas>
   )

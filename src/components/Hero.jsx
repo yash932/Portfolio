@@ -1,8 +1,11 @@
-import { useRef } from 'react'
+import { useRef, lazy, Suspense } from 'react'
 import { motion } from 'framer-motion'
-import HeroScene from './HeroScene'
 import { profile } from '../data/content'
 import { FiArrowDown, FiDownload } from 'react-icons/fi'
+
+// Three.js is by far the heaviest dependency here, so it is split into its own
+// chunk — the hero copy paints without waiting on it.
+const HeroScene = lazy(() => import('./HeroScene'))
 
 export default function Hero() {
   // The 3D scene measures this block so its shapes never overlap the copy.
@@ -11,7 +14,9 @@ export default function Hero() {
   return (
     <section id="top" className="hero">
       <div className="hero__canvas">
-        <HeroScene safeRef={contentRef} />
+        <Suspense fallback={null}>
+          <HeroScene safeRef={contentRef} />
+        </Suspense>
       </div>
 
       <div className="hero__content" ref={contentRef}>

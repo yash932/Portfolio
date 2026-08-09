@@ -55,18 +55,23 @@ export const experience = [
   },
 ]
 
+// Split by depth rather than one flat list, so a reader can tell what Yash
+// works in daily from what he has used on specific projects.
 export const skillGroups = [
   {
-    category: 'Web Development',
-    skills: ['JavaScript', 'React', 'Node.js', 'Next.js', 'Express', 'SQL', 'MongoDB', 'PostgreSQL', 'Firebase'],
+    category: 'Game Development',
+    core: ['Unity 3D & 2D', 'Unreal Engine', 'C#'],
+    working: ['C++', 'Blender', 'Substance Painter', 'Photon'],
   },
   {
-    category: 'Game Development',
-    skills: ['Unity 3D & 2D', 'Unreal Engine', 'C#', 'C++', 'Photon', 'Blender', 'Substance Painter'],
+    category: 'Web Development',
+    core: ['JavaScript', 'React', 'Node.js', 'REST APIs'],
+    working: ['Next.js', 'Express', 'MongoDB', 'SQL', 'PostgreSQL', 'Firebase'],
   },
   {
     category: 'Tools & Other',
-    skills: ['Git', 'GitHub', 'Figma', 'REST APIs', 'AI / ML', 'Python'],
+    core: ['Git', 'GitHub'],
+    working: ['Python', 'AI / ML', 'Figma'],
   },
 ]
 
