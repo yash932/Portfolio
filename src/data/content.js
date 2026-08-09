@@ -70,6 +70,8 @@ export const skillGroups = [
   },
 ]
 
+// `featured` projects are the published, playable ones and lead the section.
+// `accent` gives each card its own colour so the grid doesn't read as one block.
 export const projects = [
   {
     title: 'Elevator Simulation',
@@ -78,7 +80,10 @@ export const projects = [
     tags: ['Unity', 'C#', 'WebGL'],
     link: 'https://sand-box-games.itch.io/elevator',
     linkLabel: 'Play on itch.io',
-    kind: 'game',
+    kind: 'Game',
+    accent: '#7dd3fc',
+    status: 'Live',
+    featured: true,
   },
   {
     title: 'Drone Simulator',
@@ -87,7 +92,10 @@ export const projects = [
     tags: ['Unity', 'C#', 'Multi-platform'],
     link: 'https://sand-box-games.itch.io/drone-simulator',
     linkLabel: 'Play on itch.io',
-    kind: 'game',
+    kind: 'Game',
+    accent: '#a78bfa',
+    status: 'Live',
+    featured: true,
   },
   {
     title: 'Doctor Management System',
@@ -95,7 +103,8 @@ export const projects = [
       'A full-stack healthcare platform with real-time doctor-patient chat, appointment scheduling, and automated EHR generation.',
     tags: ['React', 'Node.js', 'REST API'],
     link: 'https://github.com/yash932',
-    kind: 'web',
+    kind: 'Web',
+    accent: '#34d399',
   },
   {
     title: 'AR Car Detection App',
@@ -103,7 +112,8 @@ export const projects = [
       'An augmented reality app built with AR Foundation and machine learning for real-time car detection in the camera feed.',
     tags: ['Unity', 'AR Foundation', 'AI / ML'],
     link: 'https://drive.google.com/drive/folders/1voaezoYFY7Nl8X04BXVlL2fz2ZAk4kxI?usp=sharing',
-    kind: 'game',
+    kind: 'Game',
+    accent: '#f472b6',
   },
   {
     title: 'Card Battler Game',
@@ -111,6 +121,7 @@ export const projects = [
       'A strategy card game featuring AI-driven enemy behavior, a mana resource system, and turn-based battle mechanics.',
     tags: ['Unity', 'C#', 'Game AI'],
     link: 'https://drive.google.com/drive/folders/1voaezoYFY7Nl8X04BXVlL2fz2ZAk4kxI?usp=sharing',
-    kind: 'game',
+    kind: 'Game',
+    accent: '#fbbf24',
   },
 ]

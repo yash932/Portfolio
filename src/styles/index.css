@@ -530,75 +530,173 @@ h4 {
 }
 
 /* ---------- Projects ---------- */
-.projects__grid {
+.projects__featured {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.projects__rest {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
 
-.projects__card {
+.pcard {
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 2rem;
-  transition: border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+  transition: border-color 0.3s ease, transform 0.3s ease, background 0.3s ease;
 }
 
-.projects__card:hover {
-  border-color: rgba(167, 139, 250, 0.4);
-  transform: translateY(-6px);
+.pcard:hover {
+  border-color: color-mix(in srgb, var(--card-accent) 45%, transparent);
   background: var(--surface-hover);
+  transform: translateY(-6px);
 }
 
-.projects__card-icon {
-  width: 46px;
-  height: 46px;
+/* Each card gets its own tinted panel instead of a repeated icon. */
+.pcard__art {
+  position: relative;
+  height: 96px;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--card-accent) 30%, transparent),
+      transparent 65%
+    ),
+    rgba(255, 255, 255, 0.02);
+}
+
+.pcard--featured .pcard__art {
+  height: 150px;
+}
+
+.pcard__art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(130% 110% at 25% 0%, #000 25%, transparent 78%);
+  mask-image: radial-gradient(130% 110% at 25% 0%, #000 25%, transparent 78%);
+}
+
+.pcard__index {
+  position: absolute;
+  right: 1.1rem;
+  bottom: 0.2rem;
+  z-index: 1;
+  font-family: var(--font-heading);
+  font-size: 3.1rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--card-accent);
+  opacity: 0.28;
+}
+
+.pcard--featured .pcard__index {
+  font-size: 4.2rem;
+}
+
+.pcard__body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 1.6rem 1.7rem 1.8rem;
+}
+
+.pcard__meta {
   display: flex;
   align-items: center;
-  justify-content: center;
-  border-radius: var(--radius-sm);
-  background: var(--gradient);
-  color: #05050a;
-  font-size: 1.2rem;
-  margin-bottom: 1.4rem;
+  gap: 0.6rem;
+  margin-bottom: 0.9rem;
 }
 
-.projects__card h3 {
-  font-size: 1.15rem;
-  margin-bottom: 0.7rem;
+.pcard__kind {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--card-accent);
 }
 
-.projects__card p {
+.pcard__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  color: #6ee7b7;
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+.pcard__status::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #6ee7b7;
+}
+
+.pcard__body h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.6rem;
+}
+
+.pcard--featured .pcard__body h3 {
+  font-size: 1.35rem;
+}
+
+.pcard__body p {
   color: var(--text-dim);
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   flex-grow: 1;
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.3rem;
 }
 
-.projects__tags {
+.pcard__tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.3rem;
 }
 
-.projects__tags span {
-  font-size: 0.78rem;
+.pcard__tags span {
+  font-size: 0.76rem;
   padding: 0.3rem 0.7rem;
   background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
   border-radius: 999px;
   color: var(--text-faint);
 }
 
-.projects__link {
+.pcard__cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.35rem;
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--card-accent);
+}
+
+.pcard__cta svg {
+  transition: transform 0.25s ease;
+}
+
+.pcard:hover .pcard__cta svg {
+  transform: translate(2px, -2px);
 }
 
 .projects__more {
@@ -708,7 +806,7 @@ h4 {
     grid-template-columns: 1fr 1fr;
   }
 
-  .projects__grid {
+  .projects__rest {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -768,7 +866,8 @@ h4 {
   }
 
   .skills__grid,
-  .projects__grid {
+  .projects__featured,
+  .projects__rest {
     grid-template-columns: 1fr;
   }
 
