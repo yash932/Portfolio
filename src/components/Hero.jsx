@@ -1,16 +1,20 @@
+import { useRef } from 'react'
 import { motion } from 'framer-motion'
 import HeroScene from './HeroScene'
 import { profile } from '../data/content'
 import { FiArrowDown, FiDownload } from 'react-icons/fi'
 
 export default function Hero() {
+  // The 3D scene measures this block so its shapes never overlap the copy.
+  const contentRef = useRef(null)
+
   return (
     <section id="top" className="hero">
       <div className="hero__canvas">
-        <HeroScene />
+        <HeroScene safeRef={contentRef} />
       </div>
 
-      <div className="hero__content">
+      <div className="hero__content" ref={contentRef}>
         <motion.p
           className="hero__eyebrow"
           initial={{ opacity: 0, y: 12 }}

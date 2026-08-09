@@ -185,7 +185,7 @@ h4 {
   left: 0;
   right: 0;
   z-index: 100;
-  padding: 1.4rem 0;
+  padding: 1.9rem 0;
   transition: background 0.3s ease, padding 0.3s ease, border-color 0.3s ease;
   border-bottom: 1px solid transparent;
 }
@@ -193,7 +193,7 @@ h4 {
 .navbar--scrolled {
   background: rgba(5, 5, 10, 0.75);
   backdrop-filter: blur(16px);
-  padding: 0.9rem 0;
+  padding: 1.25rem 0;
   border-bottom-color: var(--border);
 }
 
@@ -209,7 +209,7 @@ h4 {
 .navbar__logo {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 1.3rem;
+  font-size: 1.65rem;
 }
 
 .navbar__logo .dot {
@@ -219,11 +219,11 @@ h4 {
 .navbar__links {
   display: flex;
   align-items: center;
-  gap: 2.2rem;
+  gap: 2.6rem;
 }
 
 .navbar__links a {
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   font-weight: 500;
   color: var(--text-dim);
   transition: color 0.2s ease;
@@ -244,20 +244,20 @@ h4 {
 }
 
 .navbar__resume {
-  padding: 0.6rem 1.3rem;
-  font-size: 0.9rem;
+  padding: 0.8rem 1.7rem;
+  font-size: 0.98rem;
 }
 
 .navbar__burger {
   display: none;
   flex-direction: column;
-  gap: 5px;
-  width: 28px;
+  gap: 6px;
+  width: 32px;
   z-index: 110;
 }
 
 .navbar__burger span {
-  height: 2px;
+  height: 2.5px;
   width: 100%;
   background: var(--text);
   border-radius: 2px;
@@ -265,19 +265,21 @@ h4 {
 }
 
 .navbar__burger--open span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
+  transform: translateY(8.5px) rotate(45deg);
 }
 .navbar__burger--open span:nth-child(2) {
   opacity: 0;
 }
 .navbar__burger--open span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
+  transform: translateY(-8.5px) rotate(-45deg);
 }
 
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
   min-height: 100vh;
+  /* Top padding keeps the copy clear of the fixed navbar on short viewports. */
+  padding: 8rem 0 5rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -759,6 +761,10 @@ h4 {
 
   .navbar__burger {
     display: flex;
+  }
+
+  .hero {
+    padding: 7rem 0 4rem;
   }
 
   .skills__grid,
