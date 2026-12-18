@@ -416,81 +416,214 @@ svg {
   font-weight: 500;
 }
 
-/* --- projects (numbered index) --------------------------------------- */
+/* --- selected work (expanding dossier) -------------------------------
+   Closed rows are pure type, so the whole body of work reads in one screen.
+   Opening a row turns it into a case study in place. Styles are scoped to
+   <details>/<summary>, so the open/closed state comes from the element
+   itself rather than a class we have to keep in sync. */
 
-.projects__list {
+.dossier {
   border-top: 1px solid var(--rule);
 }
 
-.project {
-  display: grid;
-  grid-template-columns: 56px 1fr 200px 40px;
-  gap: 26px;
-  align-items: center;
-  padding: 32px 0;
+.file {
   border-bottom: 1px solid var(--rule);
+}
+
+.file__row {
+  display: grid;
+  grid-template-columns: 42px 1fr auto 26px;
+  gap: 18px;
+  align-items: center;
+  padding: 26px 0;
+  cursor: pointer;
+  /* Both are needed to drop the native disclosure triangle across browsers. */
+  list-style: none;
   transition: padding-left 0.22s ease;
 }
 
-.project:hover {
-  padding-left: 14px;
+.file__row::-webkit-details-marker {
+  display: none;
 }
 
-.project__index {
-  font-size: 13px;
-  color: var(--mute);
+.file__row:hover {
+  padding-left: 12px;
+}
+
+.file__num {
+  font-size: 12px;
+  color: var(--rule-strong);
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
 }
 
-.project__title {
+.file__name {
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(27px, 3.4vw, 40px);
+  font-size: clamp(26px, 3.2vw, 37px);
   line-height: 1.1;
   letter-spacing: -0.022em;
   transition: color 0.18s ease;
 }
 
-.project:hover .project__title {
+.file__row:hover .file__name,
+.file[open] .file__name {
   color: var(--accent);
 }
 
-.project__desc {
+.file__tags {
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--rule-strong);
+}
+
+/* A plus that rotates into a minus — the only affordance the row needs. */
+.file__sign {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  justify-self: end;
+}
+
+.file__sign::before,
+.file__sign::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto 0;
+  height: 1px;
+  background: var(--mute);
+  transition: transform 0.24s ease, background 0.24s ease;
+}
+
+.file__sign::after {
+  transform: rotate(90deg);
+}
+
+.file[open] .file__sign::before,
+.file[open] .file__sign::after {
+  background: var(--accent);
+}
+
+.file[open] .file__sign::after {
+  transform: rotate(0deg);
+}
+
+.file__body {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 44px;
+  padding: 6px 0 42px;
+  animation: file-open 0.3s ease both;
+}
+
+@keyframes file-open {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.file__shot {
+  aspect-ratio: 16 / 10;
+}
+
+.file__shot--img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+}
+
+.file__lead {
+  color: var(--ink-soft);
+  font-size: 15.5px;
+  max-width: 48ch;
+}
+
+.file__points {
+  margin-top: 20px;
+  display: grid;
+  gap: 9px;
+}
+
+.file__points li {
+  position: relative;
+  padding-left: 20px;
   font-size: 14.5px;
   color: var(--mute);
-  margin-top: 6px;
-  max-width: 62ch;
 }
 
-.project__meta {
-  font-size: 11.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--mute);
-  line-height: 1.7;
+.file__points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 9px;
+  height: 1px;
+  background: var(--accent);
 }
 
-.project__status {
-  display: inline-block;
-  margin-top: 8px;
+.file__meta {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+
+.file__meta dt {
   font-size: 10.5px;
-  letter-spacing: 0.12em;
-  color: var(--accent);
-  border: 1px solid var(--accent);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rule-strong);
+}
+
+.file__meta dd {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin-top: 3px;
+}
+
+.file__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 26px;
+}
+
+/* Placeholder frame standing in for a screenshot Yash hasn't sent yet.
+   Deliberately legible rather than invisible: a real <img> drops into the
+   same box and this rule stops applying. */
+.shot {
+  position: relative;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 11px,
+      color-mix(in srgb, var(--rule) 70%, transparent) 11px 12px
+    ),
+    var(--panel);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.shot__tag {
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rule-strong);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  padding: 5px 12px;
   border-radius: 100px;
-  padding: 2px 10px;
-}
-
-.project__arrow {
-  font-size: 22px;
-  color: var(--mute);
-  text-align: right;
-  transition: color 0.18s ease, transform 0.18s ease;
-}
-
-.project:hover .project__arrow {
-  color: var(--accent);
-  transform: translate(3px, -3px);
 }
 
 /* --- experience ------------------------------------------------------ */
@@ -750,13 +883,20 @@ svg {
     align-items: start;
   }
 
-  .project {
-    grid-template-columns: 40px 1fr;
+  .file__row {
+    grid-template-columns: 32px 1fr 22px;
+    gap: 14px;
   }
 
-  .project__meta,
-  .project__arrow {
+  /* The stack line is a nicety, not information the row needs; dropping it
+     keeps the title on one line instead of wrapping on narrow screens. */
+  .file__tags {
     display: none;
+  }
+
+  .file__body {
+    grid-template-columns: 1fr;
+    gap: 26px;
   }
 }
 
@@ -874,7 +1014,7 @@ svg {
     transition-duration: 0.01ms !important;
   }
 
-  .project:hover {
+  .file__row:hover {
     padding-left: 0;
   }
 }

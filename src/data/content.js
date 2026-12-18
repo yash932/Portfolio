@@ -75,58 +75,114 @@ export const skillGroups = [
   },
 ]
 
-// `featured` projects are the published, playable ones and lead the section.
-// `accent` gives each card its own colour so the grid doesn't read as one block.
+// Each project is a dossier entry: closed it shows only `title`, `tags` and
+// index; opened it shows `description`, `points`, `meta` and a call to action.
+//
+// `image` is deliberately absent for now — until Yash sends screenshots and
+// gameplay captures, the component renders a labelled placeholder frame using
+// `shotTag`. Adding `image: '/work/<file>'` to an entry swaps the real picture
+// in with no component change.
 export const projects = [
   {
     title: 'Elevator Simulation',
+    kind: 'Game',
+    tags: ['Unity', 'C#', 'WebGL'],
     description:
       'A physics-based elevator simulation built in Unity and shipped to the web as a playable WebGL build.',
-    tags: ['Unity', 'C#', 'WebGL'],
+    points: [
+      'Physics-driven car movement and door sequencing',
+      'Shipped as a browser-playable WebGL build',
+      'Published on itch.io under sand-box-games',
+    ],
+    meta: [
+      { label: 'Engine', value: 'Unity' },
+      { label: 'Language', value: 'C#' },
+      { label: 'Status', value: 'Live' },
+    ],
+    shotTag: 'Gameplay capture',
     link: 'https://sand-box-games.itch.io/elevator',
-    linkLabel: 'Play on itch.io',
-    kind: 'Game',
-    accent: '#7dd3fc',
+    cta: 'Play in browser',
     status: 'Live',
     featured: true,
   },
   {
     title: 'Drone Simulator',
-    description:
-      'A drone flight simulator built in Unity, released across HTML5, Windows, and Android — pilot a drone through a simulated environment.',
-    tags: ['Unity', 'C#', 'Multi-platform'],
-    link: 'https://sand-box-games.itch.io/drone-simulator',
-    linkLabel: 'Play on itch.io',
     kind: 'Game',
-    accent: '#a78bfa',
+    tags: ['Unity', 'C#', '3 platforms'],
+    description:
+      'A drone flight simulator built in Unity, released across HTML5, Windows and Android — pilot a drone through a simulated environment.',
+    points: [
+      'Flight model with responsive multi-axis control',
+      'Released on three platforms from one build pipeline',
+      'Published on itch.io under sand-box-games',
+    ],
+    meta: [
+      { label: 'Engine', value: 'Unity' },
+      { label: 'Platforms', value: 'HTML5 · Windows · Android' },
+      { label: 'Status', value: 'Live' },
+    ],
+    shotTag: 'Flight footage',
+    link: 'https://sand-box-games.itch.io/drone-simulator',
+    cta: 'Play in browser',
     status: 'Live',
     featured: true,
   },
   {
     title: 'Doctor Management System',
-    description:
-      'A full-stack healthcare platform with real-time doctor-patient chat, appointment scheduling, and automated EHR generation.',
-    tags: ['React', 'Node.js', 'REST API'],
-    link: 'https://github.com/yash932',
     kind: 'Web',
-    accent: '#34d399',
+    tags: ['React', 'Node.js', 'REST'],
+    description:
+      'A full-stack healthcare platform with real-time doctor–patient chat, appointment scheduling and automated EHR generation.',
+    points: [
+      'Real-time chat between doctor and patient',
+      'Appointment scheduling tied to patient records',
+      'Automated electronic health record generation',
+    ],
+    meta: [
+      { label: 'Front end', value: 'React' },
+      { label: 'Back end', value: 'Node.js' },
+      { label: 'Interface', value: 'REST API' },
+    ],
+    shotTag: 'Interface screenshot',
+    link: 'https://github.com/yash932',
+    cta: 'View source',
   },
   {
-    title: 'AR Car Detection App',
+    title: 'AR Car Detection',
+    kind: 'AR',
+    tags: ['Unity', 'AR Foundation', 'ML'],
     description:
       'An augmented reality app built with AR Foundation and machine learning for real-time car detection in the camera feed.',
-    tags: ['Unity', 'AR Foundation', 'AI / ML'],
-    link: 'https://drive.google.com/drive/folders/1voaezoYFY7Nl8X04BXVlL2fz2ZAk4kxI?usp=sharing',
-    kind: 'Game',
-    accent: '#f472b6',
+    points: [
+      'Real-time detection overlaid on the live camera feed',
+      'Machine-learning model wired into AR Foundation',
+    ],
+    meta: [
+      { label: 'Engine', value: 'Unity' },
+      { label: 'Framework', value: 'AR Foundation' },
+      { label: 'Model', value: 'AI / ML' },
+    ],
+    shotTag: 'AR capture',
+    link: 'mailto:yashpathak810@gmail.com?subject=AR%20Car%20Detection%20demo',
+    cta: 'Request a demo',
   },
   {
-    title: 'Card Battler Game',
-    description:
-      'A strategy card game featuring AI-driven enemy behavior, a mana resource system, and turn-based battle mechanics.',
-    tags: ['Unity', 'C#', 'Game AI'],
-    link: 'https://drive.google.com/drive/folders/1voaezoYFY7Nl8X04BXVlL2fz2ZAk4kxI?usp=sharing',
+    title: 'Card Battler',
     kind: 'Game',
-    accent: '#fbbf24',
+    tags: ['Unity', 'C#', 'Game AI'],
+    description:
+      'A strategy card game featuring AI-driven enemy behaviour, a mana resource system and turn-based battle mechanics.',
+    points: [
+      'AI opponent that reacts to board state',
+      'Mana economy balanced across turn-based rounds',
+    ],
+    meta: [
+      { label: 'Engine', value: 'Unity' },
+      { label: 'Language', value: 'C#' },
+      { label: 'Systems', value: 'Game AI' },
+    ],
+    shotTag: 'Battle screenshot',
+    link: 'mailto:yashpathak810@gmail.com?subject=Card%20Battler%20demo',
+    cta: 'Request a demo',
   },
 ]
