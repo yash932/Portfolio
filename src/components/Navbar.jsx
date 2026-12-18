@@ -4,32 +4,33 @@ import { profile } from '../data/content'
 const links = [
   { href: '#about', label: 'About' },
   { href: '#skills', label: 'Skills' },
-  { href: '#projects', label: 'Projects' },
+  { href: '#work', label: 'Work' },
+  { href: '#experience', label: 'Experience' },
   { href: '#contact', label: 'Contact' },
 ]
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
 
+  // Lock the page behind the mobile menu while it's open.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  const handleClick = () => setOpen(false)
+    document.body.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open])
 
   return (
-    <header className={`navbar ${scrolled ? 'navbar--scrolled' : ''}`}>
+    <header className="navbar">
       <div className="navbar__inner">
-        <a href="#top" className="navbar__logo">
-          YP<span className="dot">.</span>
+        <a href="#top" className="navbar__logo" onClick={() => setOpen(false)}>
+          {profile.name}
+          <span className="dot">.</span>
         </a>
 
         <nav className={`navbar__links ${open ? 'navbar__links--open' : ''}`}>
           {links.map((l) => (
-            <a key={l.href} href={l.href} onClick={handleClick}>
+            <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
               {l.label}
             </a>
           ))}
@@ -39,13 +40,15 @@ export default function Navbar() {
         </nav>
 
         <div className="navbar__actions">
-          <a href={profile.resume} download className="btn btn--ghost navbar__resume">
+          <a href={profile.resume} download className="btn navbar__resume">
             Resume
           </a>
           <button
+            type="button"
             className={`navbar__burger ${open ? 'navbar__burger--open' : ''}`}
             onClick={() => setOpen((o) => !o)}
-            aria-label="Toggle menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
           >
             <span />
             <span />

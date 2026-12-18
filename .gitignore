@@ -8,3 +8,6 @@ dist-ssr
 .vscode/*
 !.vscode/extensions.json
 .claude/
+
+# Design exploration mockups — not part of the built site
+mockups/

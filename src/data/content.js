@@ -39,12 +39,6 @@ export const experience = [
     ],
   },
   {
-    role: 'Web Developer Intern',
-    company: 'Tata Steel',
-    period: '05/2023 – 06/2023',
-    points: ['Built a house price prediction website using data-driven models (location, size, amenities).'],
-  },
-  {
     role: 'Game Developer Intern',
     company: 'IBM, Patna',
     period: '06/2023 – 08/2023',
@@ -52,6 +46,12 @@ export const experience = [
       'Implemented procedural environment generation in Unreal Engine using code.',
       'Developed algorithms for dynamic terrain and environment simulation.',
     ],
+  },
+  {
+    role: 'Web Developer Intern',
+    company: 'Tata Steel',
+    period: '05/2023 – 06/2023',
+    points: ['Built a house price prediction website using data-driven models (location, size, amenities).'],
   },
 ]
 

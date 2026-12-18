@@ -2,11 +2,10 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { profile } from '../data/content'
 import ContactForm, { isContactFormEnabled } from './ContactForm'
-import { FiMail, FiGithub, FiLinkedin, FiCopy, FiCheck } from 'react-icons/fi'
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+  hidden: { opacity: 0, y: 22 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 }
 
 export default function Contact() {
@@ -18,63 +17,55 @@ export default function Contact() {
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
     } catch {
-      // clipboard unavailable — user can still click the mailto link
+      // Clipboard unavailable — the mailto button still works.
     }
   }
 
   return (
-    <section id="contact" className="section section--alt">
+    <section id="contact" className="contact">
       <motion.div
-        className="section__header"
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.3 }}
-        variants={fadeUp}
-      >
-        <span className="section__eyebrow">Contact</span>
-        <h2>Let's build something together</h2>
-        <p className="section__subtitle">
-          Have a project in mind or just want to say hi? My inbox is open.
-        </p>
-      </motion.div>
-
-      <motion.div
-        className={`contact__layout ${isContactFormEnabled ? 'contact__layout--with-form' : ''}`}
+        className="wrap"
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, amount: 0.2 }}
         variants={fadeUp}
       >
+        <h2 className="contact__headline">
+          Let's build
+          <br />
+          something <em>worth playing</em>
+        </h2>
+
+        <p className="contact__note">
+          Open to game development and full-stack roles. The fastest way to reach me
+          is email.
+        </p>
+
         {isContactFormEnabled && <ContactForm />}
 
-        <div className="contact__grid">
-          <a href={`mailto:${profile.email}`} className="contact__card contact__card--primary">
-            <FiMail />
-            <div>
-              <span className="contact__label">Email</span>
-              <span className="contact__value">{profile.email}</span>
-            </div>
+        <div className="contact__actions">
+          <a href={`mailto:${profile.email}`} className="btn btn--primary">
+            {profile.email}
           </a>
-
-          <button onClick={copyEmail} className="contact__card contact__copy">
-            {copied ? <FiCheck /> : <FiCopy />}
-            <span>{copied ? 'Copied!' : 'Copy email'}</span>
+          <button type="button" className="btn" onClick={copyEmail}>
+            {copied ? 'Copied' : 'Copy email'}
           </button>
+        </div>
 
-          <a href={profile.github} target="_blank" rel="noreferrer" className="contact__card">
-            <FiGithub />
-            <div>
-              <span className="contact__label">GitHub</span>
-              <span className="contact__value">github.com/yash932</span>
-            </div>
+        {/* Reserved height so the layout doesn't shift when this appears. */}
+        <p className="contact__copied" aria-live="polite">
+          {copied ? 'Email copied to clipboard' : ''}
+        </p>
+
+        <div className="contact__social">
+          <a href={profile.github} target="_blank" rel="noreferrer">
+            GitHub
           </a>
-
-          <a href={profile.linkedin} target="_blank" rel="noreferrer" className="contact__card">
-            <FiLinkedin />
-            <div>
-              <span className="contact__label">LinkedIn</span>
-              <span className="contact__value">Yash Pathak</span>
-            </div>
+          <a href={profile.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+          <a href="https://sand-box-games.itch.io" target="_blank" rel="noreferrer">
+            itch.io
           </a>
         </div>
       </motion.div>

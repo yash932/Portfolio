@@ -3,10 +3,13 @@ import { profile } from '../data/content'
 export default function Footer() {
   return (
     <footer className="footer">
-      <p>
-        © {new Date().getFullYear()} {profile.name}. Built with React &amp; Three.js.
-      </p>
-      <a href="#top">Back to top ↑</a>
+      <div className="footer__inner">
+        <span>
+          © {new Date().getFullYear()} {profile.name}
+        </span>
+        <span>{profile.location}</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
     </footer>
   )
 }
